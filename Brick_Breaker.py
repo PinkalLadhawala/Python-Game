@@ -1,6 +1,13 @@
 import pygame
 pygame.init()
 
+pygame.mixer.music.load('C:\\Users\\pinka\\OneDrive\\Desktop\\Vacational Course Python\\PyGgame Zero\\sounds\\background.mp3')
+pygame.mixer.music.play(-1)  # Loop the sound
+pygame.mixer.music.set_volume(0.5)  # Set volume (0.0 to 1.0)
+
+brick_sound = pygame.mixer.Sound("C:\\Users\\pinka\\OneDrive\\Desktop\\Vacational Course Python\\PyGgame Zero\\sounds\\hit_rock.mp3")
+paddle_sound = pygame.mixer.Sound("C:\\Users\\pinka\\OneDrive\\Desktop\\Vacational Course Python\\PyGgame Zero\\sounds\\paddle.mp3")
+score=0
 WIDTH, HEIGHT = 600, 400
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
 
@@ -39,12 +46,15 @@ while running:
     # Paddle collision
     if ball.colliderect(paddle):
         ball_speed[1] *= -1
+        paddle_sound.play()  # Play sound on paddle hit
 
     # Brick collision
     for brick in bricks[:]:
         if ball.colliderect(brick):
+            brick_sound.play()  # Play sound on brick hit
             bricks.remove(brick)
             ball_speed[1] *= -1
+            score += 10
             break
 
     # Game over
@@ -58,6 +68,7 @@ while running:
     pygame.draw.ellipse(screen, (255, 0, 0), ball)
     for brick in bricks:
         pygame.draw.rect(screen, (0, 255, 0), brick)
+    pygame.display.set_caption(f"Brick Breaker - Score: {score}")
 
     pygame.display.flip()
     clock.tick(60)
